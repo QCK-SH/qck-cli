@@ -1,0 +1,36 @@
+[package]
+name = "qck-cli"
+version = "0.1.0"
+edition = "2021"
+description = "QCK Cloud CLI - manage links, analytics, domains, and webhooks from the terminal"
+license = "MIT"
+repository = "https://github.com/QCK-SH/qck-cloud"
+
+[[bin]]
+name = "qck"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive", "env"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tabled = "0.17"
+colored = "2"
+dirs = "6"
+toml = "0.8"
+thiserror = "2"
+dialoguer = "0.11"
+uuid = { version = "1", features = ["serde"] }
+csv = "1"
+urlencoding = "2"
+clap_complete = "4"
+ratatui = "0.29"
+crossterm = "0.28"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "z"
